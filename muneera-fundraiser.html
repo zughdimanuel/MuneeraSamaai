@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stronger Together – Help Muneera Beat Cancer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Lora (serif, warm, editorial) + Nunito (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose:    { DEFAULT: '#f9a8a8', soft: '#fce8e8', deep: '#e07070' },
+            teal:    { DEFAULT: '#5ba8a0', soft: '#d6f0ee', deep: '#3d857e' },
+            warm:    { DEFAULT: '#f5f0eb', card: '#fffcfa', text: '#3d3530' },
+            muted:   { DEFAULT: '#9e8f87', light: '#c7bdb8' },
+          },
+          fontFamily: {
+            display: ['"Lora"', 'Georgia', 'serif'],
+            body:    ['"Nunito"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─── Base ──────────────────────────────────────────────── */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f5f0eb;
+      color: #3d3530;
+    }
+    h1, h2, h3, .font-display { font-family: 'Lora', Georgia, serif; }
+
+    /* ─── Smooth fade-in on load ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.75s ease both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+
+    /* ─── Section divider ornament ───────────────────────────── */
+    .ornament::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #f9a8a8, #5ba8a0);
+      margin: 1rem auto 0;
+    }
+
+    /* ─── Timeline line ──────────────────────────────────────── */
+    .timeline-line {
+      position: absolute;
+      left: 1.125rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #f9a8a8, #5ba8a0);
+      border-radius: 9999px;
+    }
+
+    /* ─── Sticky nav blur glass ──────────────────────────────── */
+    nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    /* ─── Donation card shimmer border ───────────────────────── */
+    .bank-card {
+      background: #fffcfa;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 0 0 2px #5ba8a040, 0 8px 32px 0 #5ba8a015;
+      position: relative;
+    }
+
+    /* ─── Copy button feedback ───────────────────────────────── */
+    .copy-btn { transition: background 0.2s, transform 0.15s; }
+    .copy-btn:active { transform: scale(0.96); }
+
+    /* ─── Hero image soft vignette overlay ───────────────────── */
+    .hero-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #fce8e840 0%, transparent 60%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ══════════════════════════════════════════════════════════
+       STICKY NAVIGATION
+  ═══════════════════════════════════════════════════════════ -->
+  <nav class="sticky top-0 z-50 bg-warm/80 border-b border-muted/20 shadow-sm">
+    <div class="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between">
+
+      <!-- Site name -->
+      <a href="#hero" class="font-display text-base font-semibold text-warm-text tracking-tight leading-tight">
+        Muneera's <span class="text-teal">Journey</span>
+      </a>
+
+      <!-- Nav links (hidden on very small screens) -->
+      <div class="hidden sm:flex items-center gap-6 text-sm text-muted font-medium">
+        <a href="#about"   class="hover:text-teal transition-colors">Her Story</a>
+        <a href="#journey" class="hover:text-teal transition-colors">Journey</a>
+        <a href="#updates" class="hover:text-teal transition-colors">Updates</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#donate"
+         class="inline-flex items-center gap-2 bg-teal text-white text-sm font-semibold px-5 py-2 rounded-full shadow-sm hover:bg-teal-deep transition-colors">
+        ❤️ Donate
+      </a>
+    </div>
+  </nav>
+  <!-- /nav -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       1. HERO SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="hero" class="pt-16 pb-20 px-5">
+    <div class="max-w-5xl mx-auto flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16">
+
+      <!-- Text -->
+      <div class="flex-1 text-center md:text-left">
+        <span class="fade-up inline-block text-xs font-semibold uppercase tracking-widest text-teal bg-teal-soft px-3 py-1 rounded-full mb-5">
+          Family Fundraiser
+        </span>
+
+        <h1 class="fade-up delay-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-warm-text leading-tight mb-5">
+          Stronger Together:<br class="hidden sm:block" />
+          Helping Muneera<br class="hidden sm:block" />
+          <em class="text-rose-deep not-italic">Beat Stage 4 Cancer</em>
+        </h1>
+
+        <p class="fade-up delay-2 text-muted text-base sm:text-lg leading-relaxed max-w-xl mx-auto md:mx-0 mb-8">
+          Our mother — a pillar of strength and love — is bravely fighting stage&nbsp;4 cancer.
+          Your support can help us give her the care she deserves.
+        </p>
+
+        <div class="fade-up delay-3 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a href="#donate"
+             class="inline-flex items-center justify-center gap-2 bg-rose-deep text-white font-semibold px-8 py-3.5 rounded-full shadow-md hover:bg-rose-600 transition-colors text-sm sm:text-base">
+            💛 Donate Now
+          </a>
+          <a href="#about"
+             class="inline-flex items-center justify-center gap-2 border border-muted/40 text-warm-text font-semibold px-8 py-3.5 rounded-full hover:border-teal hover:text-teal transition-colors text-sm sm:text-base">
+            Read Her Story
+          </a>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <!-- Replace the src below with a real photo of Muneera when available -->
+      <div class="flex-1 w-full max-w-sm md:max-w-none hero-img-wrap relative">
+        <img
+          src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=600&q=80&fit=crop&auto=format"
+          alt="A warm portrait representing family and love"
+          class="w-full h-72 sm:h-96 object-cover rounded-3xl shadow-xl"
+          loading="eager"
+        />
+        <!-- Floating badge -->
+        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg px-4 py-2.5 flex items-center gap-2 text-sm font-semibold text-warm-text">
+          <span class="text-2xl">🌸</span>
+          <span>Loved by many</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- /hero -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       2. ABOUT SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="about" class="py-16 px-5 bg-warm-card">
+    <div class="max-w-3xl mx-auto text-center">
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-text mb-3 ornament">
+        Meet Our Mom
+      </h2>
+
+      <div class="mt-10 bg-warm rounded-3xl p-8 sm:p-10 shadow-sm text-left space-y-4 text-muted leading-relaxed text-base sm:text-lg">
+        <p>
+          <strong class="text-warm-text font-semibold">Muneera Samaai</strong> is a pillar of strength, love, and compassion.
+          Until just a few months ago, she was a vibrant and energetic woman, running her own therapeutic massage practice
+          and bringing comfort and healing to those around her.
+        </p>
+        <p>
+          She has always been someone who puts others first — supporting, nurturing, and uplifting everyone she meets.
+        </p>
+        <p class="font-semibold text-warm-text font-display italic text-xl">
+          Today, she needs that same support.
+        </p>
+      </div>
+
+    </div>
+  </section>
+  <!-- /about -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       3. JOURNEY SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="journey" class="py-16 px-5">
+    <div class="max-w-3xl mx-auto text-center">
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-text mb-3 ornament">
+        Her Journey
+      </h2>
+
+      <div class="mt-10 grid sm:grid-cols-3 gap-5 text-left">
+
+        <!-- Card 1 -->
+        <div class="bg-warm-card rounded-2xl shadow-sm p-6 border border-rose-soft">
+          <div class="text-3xl mb-3">🩺</div>
+          <h3 class="font-display font-semibold text-warm-text text-base mb-2">The Diagnosis</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            A few short months ago, our lives changed when our mom was diagnosed with stage&nbsp;4 cancer.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-warm-card rounded-2xl shadow-sm p-6 border border-teal-soft">
+          <div class="text-3xl mb-3">💪</div>
+          <h3 class="font-display font-semibold text-warm-text text-base mb-2">The Treatment</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            She has been undergoing rigorous treatment. The journey has been incredibly challenging,
+            both physically and emotionally, and she is currently unable to continue working.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-warm-card rounded-2xl shadow-sm p-6 border border-rose-soft">
+          <div class="text-3xl mb-3">🌟</div>
+          <h3 class="font-display font-semibold text-warm-text text-base mb-2">Her Courage</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Despite everything, she continues to show incredible courage and resilience every single day.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- /journey -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       4. SUPPORT / WHY WE NEED HELP SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="support" class="py-16 px-5 bg-warm-card">
+    <div class="max-w-3xl mx-auto text-center">
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-text mb-3 ornament">
+        Why We Need Your Support
+      </h2>
+
+      <div class="mt-10 text-muted leading-relaxed text-base sm:text-lg space-y-4 text-left max-w-2xl mx-auto">
+        <p>
+          As a family, our main focus is ensuring she receives the best possible care and support during this time.
+        </p>
+        <p>
+          However, the financial strain of medical expenses is becoming increasingly difficult to manage.
+          The costs of treatment, medication, and ongoing care continue to grow.
+        </p>
+        <p>
+          We are reaching out to our community to help ease this burden, so we can focus fully on
+          <strong class="text-warm-text">her recovery and well-being.</strong>
+        </p>
+      </div>
+
+    </div>
+  </section>
+  <!-- /support -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       5. DONATION SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="donate" class="py-16 px-5">
+    <div class="max-w-2xl mx-auto text-center">
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-text mb-3 ornament">
+        How You Can Help
+      </h2>
+
+      <p class="text-muted mt-6 mb-8 text-base sm:text-lg leading-relaxed">
+        Every contribution, no matter how small, makes a meaningful difference.
+      </p>
+
+      <!-- Bank details card -->
+      <div class="bank-card rounded-3xl p-8 sm:p-10 text-left">
+
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-full bg-teal-soft flex items-center justify-center text-teal text-xl">🏦</div>
+          <h3 class="font-display font-semibold text-warm-text text-lg">Bank Transfer Details</h3>
+        </div>
+
+        <!-- Details grid -->
+        <div class="space-y-4" id="bank-details">
+
+          <!-- Bank -->
+          <div class="flex items-center justify-between py-3 border-b border-muted/15">
+            <span class="text-muted text-sm font-medium uppercase tracking-wider">Bank</span>
+            <span class="font-semibold text-warm-text text-base">Capitec</span>
+          </div>
+
+          <!-- Account Name -->
+          <div class="flex items-center justify-between py-3 border-b border-muted/15">
+            <span class="text-muted text-sm font-medium uppercase tracking-wider">Account Name</span>
+            <span class="font-semibold text-warm-text text-base">Muneera Samaai</span>
+          </div>
+
+          <!-- Account Number -->
+          <div class="flex items-center justify-between py-3">
+            <span class="text-muted text-sm font-medium uppercase tracking-wider">Account Number</span>
+            <span class="font-semibold text-warm-text text-xl tracking-widest font-display" id="acc-number">1695898395</span>
+          </div>
+
+        </div>
+
+        <!-- Copy button -->
+        <button
+          onclick="copyBankDetails()"
+          id="copy-btn"
+          class="copy-btn mt-7 w-full flex items-center justify-center gap-2 bg-teal text-white font-semibold py-3.5 rounded-2xl hover:bg-teal-deep transition-colors text-sm sm:text-base shadow-sm"
+        >
+          <span id="copy-icon">📋</span>
+          <span id="copy-text">Copy Banking Details</span>
+        </button>
+
+      </div>
+
+    </div>
+  </section>
+  <!-- /donate -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       6. HEALTH UPDATES SECTION
+       ─── TO ADD A NEW UPDATE: Copy one <article> block below
+           and update the date and text. ───────────────────────
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="updates" class="py-16 px-5 bg-warm-card">
+    <div class="max-w-3xl mx-auto">
+
+      <div class="text-center mb-12">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-text mb-3 ornament">
+          Health Updates
+        </h2>
+        <p class="text-muted mt-4 text-base leading-relaxed max-w-lg mx-auto">
+          We'll share news here as Muneera's journey unfolds. Thank you for keeping her in your thoughts.
+        </p>
+      </div>
+
+      <!-- Timeline container -->
+      <div class="relative pl-10">
+
+        <!-- Vertical line -->
+        <div class="timeline-line"></div>
+
+        <!-- ── UPDATE ITEM ── Copy this <article> block to add more updates ── -->
+        <article class="relative mb-8 last:mb-0">
+          <!-- Dot -->
+          <div class="absolute -left-[2.15rem] top-1 w-4 h-4 rounded-full bg-rose-deep border-2 border-warm-card shadow-sm"></div>
+          <!-- Card -->
+          <div class="bg-warm-card border border-muted/20 rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow">
+            <time class="text-xs font-semibold uppercase tracking-widest text-teal block mb-2">25 March 2026</time>
+            <p class="text-warm-text text-sm sm:text-base leading-relaxed">
+              Muneera has started a new round of treatment. She is staying strong.
+            </p>
+          </div>
+        </article>
+        <!-- /UPDATE ITEM -->
+
+        <!-- ── UPDATE ITEM ── -->
+        <article class="relative mb-8 last:mb-0">
+          <div class="absolute -left-[2.15rem] top-1 w-4 h-4 rounded-full bg-teal border-2 border-warm-card shadow-sm"></div>
+          <div class="bg-warm-card border border-muted/20 rounded-2xl shadow-sm p-6 hover:shadow-md transition-shadow">
+            <time class="text-xs font-semibold uppercase tracking-widest text-teal block mb-2">10 March 2026</time>
+            <p class="text-warm-text text-sm sm:text-base leading-relaxed">
+              Thank you for your generosity. We have reached 30% of our fundraising goal.
+            </p>
+          </div>
+        </article>
+        <!-- /UPDATE ITEM -->
+
+        <!-- ── PASTE NEW UPDATE ITEMS ABOVE THIS LINE ── -->
+
+      </div>
+    </div>
+  </section>
+  <!-- /updates -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       7. GRATITUDE SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="gratitude" class="py-16 px-5">
+    <div class="max-w-2xl mx-auto text-center">
+
+      <div class="text-4xl mb-5">🙏</div>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-text mb-3 ornament">
+        With Gratitude
+      </h2>
+
+      <div class="mt-10 text-muted leading-relaxed text-base sm:text-lg space-y-4">
+        <p>
+          We are deeply grateful for your kindness, generosity, and support during this incredibly difficult time.
+        </p>
+        <p>
+          Your prayers, contributions, and messages of encouragement mean more to us than words can express.
+        </p>
+      </div>
+
+    </div>
+  </section>
+  <!-- /gratitude -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       8. FINAL CTA SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="final-cta" class="py-20 px-5 bg-gradient-to-br from-rose-soft via-warm to-teal-soft">
+    <div class="max-w-xl mx-auto text-center">
+
+      <p class="font-display text-3xl sm:text-4xl font-bold text-warm-text mb-3 leading-snug italic">
+        "Every act of kindness brings hope."
+      </p>
+      <p class="text-muted text-base mb-8">Together, we can help Muneera fight with everything she has.</p>
+
+      <a href="#donate"
+         class="inline-flex items-center justify-center gap-2 bg-rose-deep text-white font-semibold px-10 py-4 rounded-full shadow-lg hover:bg-rose-600 transition-colors text-base">
+        💛 Donate Now
+      </a>
+
+    </div>
+  </section>
+  <!-- /final-cta -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════ -->
+  <footer class="py-8 px-5 text-center text-muted text-xs sm:text-sm border-t border-muted/20 bg-warm-card">
+    <p>Created with love by the Samaai family. &copy; 2026</p>
+    <p class="mt-1 text-muted/60">All donations go directly to Muneera's medical care and recovery.</p>
+  </footer>
+  <!-- /footer -->
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Copy bank details to clipboard ──────────────────────────
+    function copyBankDetails() {
+      const details =
+        "Bank: Capitec\n" +
+        "Account Name: Muneera Samaai\n" +
+        "Account Number: 1695898395";
+
+      navigator.clipboard.writeText(details).then(() => {
+        const btn  = document.getElementById('copy-btn');
+        const icon = document.getElementById('copy-icon');
+        const txt  = document.getElementById('copy-text');
+
+        icon.textContent = '✅';
+        txt.textContent  = 'Copied!';
+        btn.classList.replace('bg-teal', 'bg-teal-deep');
+
+        setTimeout(() => {
+          icon.textContent = '📋';
+          txt.textContent  = 'Copy Banking Details';
+          btn.classList.replace('bg-teal-deep', 'bg-teal');
+        }, 2500);
+      }).catch(() => {
+        alert("Please copy the details manually:\n\nBank: Capitec\nAccount Name: Muneera Samaai\nAccount Number: 1695898395");
+      });
+    }
+
+    // ── Lightweight scroll-triggered fade-in for sections ───────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-5');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('section').forEach(el => {
+      el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-5');
+      observer.observe(el);
+    });
+
+    // Ensure hero is visible immediately
+    document.getElementById('hero').classList.add('opacity-100', 'translate-y-0');
+    document.getElementById('hero').classList.remove('opacity-0', 'translate-y-5');
+  </script>
+
+</body>
+</html>
